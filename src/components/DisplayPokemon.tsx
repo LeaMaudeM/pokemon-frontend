@@ -10,8 +10,9 @@ export function DisplayPokemon(props: {
         <>
           <h2></h2>
           <h2>Pokemon Details:</h2>
-          <h3>Name: {props.pokemon.name}</h3>
-          <h3>Type: {props.pokemon.type}</h3>
+          <div>Name: {props.pokemon.name}</div>
+          <div>Type: {props.pokemon.type}</div>
+          <h2></h2>
         </>
       ) : (
         <>

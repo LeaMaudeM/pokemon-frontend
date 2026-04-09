@@ -8,7 +8,7 @@ export function SinglePokemon(): JSX.Element {
 
   const callGetPokemon = async () => {
     const response = await fetch(
-      "http://localhost:1339/pokemon/getSingle/Bulbasaur",
+      "http://localhost:1339/pokemon/single/Bulbasaur",
       { method: "GET" },
     );
     const result = await response.json();
