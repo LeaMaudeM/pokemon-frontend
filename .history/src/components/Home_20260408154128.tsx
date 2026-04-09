@@ -1,0 +1,12 @@
+import type { JSX } from "react";
+
+function Home(): JSX.Element {
+  return (
+    <div>
+      <h1>Welcome to our Pokemon App!</h1>
+      <a href="localhost:1339/pokemons/getSingle/Pikachu">Fetch Pikachu</a>
+    </div>
+  );
+}
+
+export default Home;
