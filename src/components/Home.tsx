@@ -3,6 +3,7 @@ import { SinglePokemon } from "./SinglePokemon";
 import { AllPokemons } from "./AllPokemons";
 import { DisplayList } from "./DisplayList";
 import { UserDisplay } from "./UserDisplay";
+import { AddPokemon } from "./AddPokemon";
 
 function Home(): JSX.Element {
   const user: { name: string; age: number } = { name: "Alice", age: 30 };
@@ -14,6 +15,7 @@ function Home(): JSX.Element {
       <AllPokemons />
       <DisplayList />
       <UserDisplay user={user} />
+      <AddPokemon />
     </div>
   );
 }
