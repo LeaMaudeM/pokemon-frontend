@@ -10,6 +10,9 @@ function About(): JSX.Element {
         Read more about{" "}
         {employee === "Jane" && (
           <h2>Jane, who is a software architect that loves Jenga,</h2>
+        )}
+        {employee === "John" && (
+          <h2>John, who is a software engineer that loves Python,</h2>
         )}{" "}
         here:
       </h2>

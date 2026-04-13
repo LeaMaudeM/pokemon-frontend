@@ -1,12 +1,37 @@
 import type { JSX } from "react";
-import { Link } from "react-router";
+import { NavLink } from "react-router";
+import { HomeButton } from "./HomeButton";
 
 function Header(): JSX.Element {
   return (
     <>
-      <Link to="/">Visit Home</Link>
-      <Link to="/about/:employee">About Us</Link>
-      <Link to="/contact">Contact Us</Link>
+      <div style={{ textAlign: "right" }}>
+        <HomeButton />
+      </div>
+      <NavLink
+        style={({ isActive }) =>
+          isActive ? { color: "pink" } : { color: "blue" }
+        }
+        to="/"
+      >
+        Visit Home
+      </NavLink>
+      <NavLink
+        style={({ isActive }) =>
+          isActive ? { color: "pink" } : { color: "blue" }
+        }
+        to="/about/:employee"
+      >
+        About Us
+      </NavLink>
+      <NavLink
+        style={({ isActive }) =>
+          isActive ? { color: "pink" } : { color: "blue" }
+        }
+        to="/contact"
+      >
+        Contact Us
+      </NavLink>
     </>
   );
 }
