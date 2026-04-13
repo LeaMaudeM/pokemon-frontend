@@ -5,7 +5,7 @@ function Header(): JSX.Element {
   return (
     <>
       <Link to="/">Visit Home</Link>
-      <Link to="/about">About Us</Link>
+      <Link to="/about/:employee">About Us</Link>
       <Link to="/contact">Contact Us</Link>
     </>
   );
