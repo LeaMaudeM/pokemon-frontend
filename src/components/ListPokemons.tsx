@@ -1,5 +1,6 @@
 import type { JSX } from "react";
 import type { Pokemon } from "./Pokemon.tsx";
+import Card from "./Card.tsx";
 
 export function ListPokemons({
   pokemons,
@@ -7,7 +8,7 @@ export function ListPokemons({
   pokemons: Pokemon[];
 }): JSX.Element {
   return (
-    <>
+    <Card>
       <h2></h2>
       <h2>List of Pokemons:</h2>
       <div>
@@ -18,6 +19,6 @@ export function ListPokemons({
         ))}
       </div>
       <h2></h2>
-    </>
+    </Card>
   );
 }

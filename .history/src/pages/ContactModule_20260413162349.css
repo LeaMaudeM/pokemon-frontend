@@ -1,0 +1,30 @@
+.contact-container {
+  text-align: center;
+  padding: 40px;
+  background: #f9f9f9;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  max-width: 400px;
+  margin: 20px auto;
+}
+.contact-container h1 {
+  color: #333;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+.contact-container h2 {
+  color: #007bff;
+  font-size: 20px;
+  font-weight: 600;
+  margin-top: 0;
+}
+.contact-container h2 a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.3s ease;
+}
+.contact-container h2 a:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}

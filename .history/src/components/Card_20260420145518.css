@@ -1,0 +1,21 @@
+.card {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+  border-radius: 5px;
+  max-width: 300px;
+  max-height: 300px;
+  background-color: lightgreen;
+  padding: 2px 16px;
+  flex-direction: column;
+  font-size: small;
+}
+
+body {
+  display: flex; /* Activates flexbox for the parent */
+  justify-content: center; /* Centers the card horizontally */
+  align-items: center; /* Centers the card vertically */
+  min-height: 100vh; /* Ensures the body takes up full screen height */
+  margin: 0; /* Removes default browser margins */
+}
