@@ -4,13 +4,12 @@ import Card from "./Card.tsx";
 
 export function DisplayPokemon(props: {
   pokemon: Pokemon | undefined;
+  imageUrl: string | undefined;
 }): JSX.Element {
   return (
     <>
       {props.pokemon ? (
-        <Card>
-          <h2></h2>
-          <h2>Pokemon Details:</h2>
+        <Card image={props.imageUrl || ""}>
           <div>Name: {props.pokemon.name}</div>
           <div>Type: {props.pokemon.type}</div>
           <h2></h2>

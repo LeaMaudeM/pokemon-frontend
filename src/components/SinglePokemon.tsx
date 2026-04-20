@@ -18,7 +18,7 @@ export function SinglePokemon(): JSX.Element {
   return (
     <div>
       <button onClick={callGetPokemon}>Get Pokemon Bulbasaur</button>
-      <DisplayPokemon pokemon={pokemon} />
+      <DisplayPokemon pokemon={pokemon} imageUrl={pokemon?.imageUrl} />
     </div>
   );
 }

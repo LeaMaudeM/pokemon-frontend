@@ -9,6 +9,7 @@ export function AddPokemonForm({
 }): JSX.Element {
   const nameRef = useRef<HTMLInputElement>(null);
   const typeRef = useRef<HTMLInputElement>(null);
+  const imageUrlRef = useRef<HTMLInputElement>(null);
 
   const handleSubmit = async (event: SubmitEvent) => {
     event.preventDefault();
@@ -18,6 +19,7 @@ export function AddPokemonForm({
       body: JSON.stringify({
         name: nameRef.current?.value || "",
         type: typeRef.current?.value || "",
+        imageUrl: imageUrlRef.current?.value || "",
       }),
       headers: {
         "Content-Type": "application/json; charset=UTF-8",
@@ -34,6 +36,14 @@ export function AddPokemonForm({
 
       <label htmlFor="type"> Type </label>
       <input type="text" placeholder="Type..." ref={typeRef} required />
+
+      <label htmlFor="imageUrl">Image URL </label>
+      <input
+        type="text"
+        placeholder="Image URL..."
+        ref={imageUrlRef}
+        required
+      />
       <button type="submit"> Add Pokemon</button>
     </form>
   );
