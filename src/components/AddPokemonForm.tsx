@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import type { JSX, SubmitEvent } from "react";
 import type { Pokemon } from "./Pokemon";
+import { useNavigate } from "react-router-dom";
 
 export function AddPokemonForm({
   setAdded,
@@ -10,6 +11,7 @@ export function AddPokemonForm({
   const nameRef = useRef<HTMLInputElement>(null);
   const typeRef = useRef<HTMLInputElement>(null);
   const imageUrlRef = useRef<HTMLInputElement>(null);
+  const navigate = useNavigate();
 
   const handleSubmit = async (event: SubmitEvent) => {
     event.preventDefault();
@@ -26,7 +28,15 @@ export function AddPokemonForm({
       },
     });
     const result = await response.json();
-    setAdded(result);
+    if (response.status === 400) {
+      navigate("/usererror", { state: { errorMessage: result.errorMessage } });
+    } else if (response.status === 500) {
+      navigate("/systemerror", {
+        state: { errorMessage: result.errorMessage },
+      });
+    } else {
+      setAdded(result);
+    }
   };
 
   return (
