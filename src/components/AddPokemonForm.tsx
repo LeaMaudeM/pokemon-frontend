@@ -28,12 +28,8 @@ export function AddPokemonForm({
       },
     });
     const result = await response.json();
-    if (response.status === 400) {
-      navigate("/usererror", { state: { errorMessage: result.errorMessage } });
-    } else if (response.status === 500) {
-      navigate("/systemerror", {
-        state: { errorMessage: result.errorMessage },
-      });
+    if (response.status === 400 || response.status === 500) {
+      navigate("/", { state: { errorMessage: result.errorMessage } });
     } else {
       setAdded(result);
     }

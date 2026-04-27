@@ -5,10 +5,12 @@ import { DisplayList } from "../components/DisplayList";
 import { GreetingUser } from "../components/UserDisplay";
 import { AddPokemon } from "../components/AddPokemon";
 import { UpdatePokemon } from "../components/UpdatePokemon";
-import { useSearchParams } from "react-router-dom";
+import { useLocation, useSearchParams } from "react-router-dom";
+import { Alert } from "react-bootstrap";
 
 function Home(): JSX.Element {
   const [searchParams] = useSearchParams();
+  const { state } = useLocation();
 
   const name: string | null = searchParams.get("name");
   const user: { name: string } = {
@@ -16,7 +18,10 @@ function Home(): JSX.Element {
   };
 
   return (
-    <div>
+    <>
+      {state && state.errorMessage && (
+        <Alert variant="danger">{state.errorMessage}</Alert>
+      )}
       <GreetingUser user={user} />
       <h1>Welcome to our Pokemon App!</h1>
       <SinglePokemon />
@@ -24,7 +29,7 @@ function Home(): JSX.Element {
       <DisplayList />
       <AddPokemon />
       <UpdatePokemon />
-    </div>
+    </>
   );
 }
 
