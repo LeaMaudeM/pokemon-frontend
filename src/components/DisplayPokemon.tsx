@@ -1,4 +1,4 @@
-import type { JSX } from "react";
+import { useEffect, type JSX } from "react";
 import type { Pokemon } from "./Pokemon.tsx";
 import Card from "./Card.tsx";
 
@@ -6,6 +6,12 @@ export function DisplayPokemon(props: {
   pokemon: Pokemon | undefined;
   imageUrl: string | undefined;
 }): JSX.Element {
+  useEffect(() => {
+    if (props.pokemon?.name === "Bulbasaur") {
+      throw new Error();
+    }
+  });
+
   return (
     <>
       {props.pokemon ? (
