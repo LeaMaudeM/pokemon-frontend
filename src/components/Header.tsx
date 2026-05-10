@@ -1,6 +1,7 @@
 import type { JSX } from "react";
 import { NavButton } from "./NavButton";
 import { useCookies } from "react-cookie";
+import { LanguageButton } from "./LanguageButton";
 
 function Header(): JSX.Element {
   const [cookies] = useCookies(['name']);
@@ -13,6 +14,7 @@ function Header(): JSX.Element {
         <NavButton to="/contact" label="Contact Us" />
       </div>
       {cookies.name && <span>Welcome {cookies.name}.</span>}
+      <LanguageButton />
     </div>
   );
 }
