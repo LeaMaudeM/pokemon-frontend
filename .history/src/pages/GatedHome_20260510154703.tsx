@@ -1,0 +1,34 @@
+import type { JSX } from "react";
+import { SinglePokemon } from "../components/SinglePokemon";
+import { AllPokemons } from "../components/AllPokemons";
+import { DisplayList } from "../components/DisplayList";
+import { GreetingUser } from "../components/UserDisplay";
+import { AddPokemon } from "../components/AddPokemon";
+import { UpdatePokemon } from "../components/UpdatePokemon";
+import { useLocation } from "react-router-dom";
+import { Alert } from "react-bootstrap";
+import { useCookies } from "react-cookie";
+
+function GatedHome(): JSX.Element {
+    const [cookies] = useCookies(['name']);
+    const { state } = useLocation();
+
+    const user = { name: cookies.name || "Guest" };
+
+    return (
+        <>
+            {state && state.errorMessage && (
+                <Alert variant="danger">{state.errorMessage}</Alert>
+            )}
+            <GreetingUser user={user} />
+            <header></header>
+            <SinglePokemon />
+            <AllPokemons />
+            <DisplayList />
+            <AddPokemon />
+            <UpdatePokemon />
+        </>
+    );
+}
+
+export default GatedHome;
